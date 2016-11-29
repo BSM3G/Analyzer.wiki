@@ -2,16 +2,16 @@ The DataBinner file contains 4 main classes in it, but they all work intimately 
 
 The following explains each function and its use.
 
-Public Functions
+## Public Functions
 
-DataBinner();
-DataBinner(const DataBinner&);
-~DataBinner();
-
+### DataBinner();
+### DataBinner(const DataBinner&);
+### ~DataBinner();
+<span style="color:#FF0000">
 void AddPoint(string name, int maxfolder, double value, [double valuey], double weight);
   This function adds a weight to the histogram called name at the position value to all folders at and below the maxfolder number.  For 2D histograms, there is an added valuey.
    If CR is set to true, this function only adds the weight to the folder specified as maxfolder.
-
+</span>
 void Add_Hist(string shortname, string fullname, int bin, double left, double right, [int biny, double lefty, double righty] int Nfolder);
    This function takes the information of a histogram and creates a DataPiece hashed at the point shortname.
    The short name is a generic name used to identify the histogram.  Since there is a DataBinner for every Fill Group, specifying a histogram by what particle is in it is redundant.  The shortname allows the Analyzer to fill the histograms based on the variable being filled and Fill Group, thus making the filling process as anonymous as possible and thus easier to generalize.

@@ -2,13 +2,14 @@ The DataBinner file contains 4 main classes in it, but they all work intimately 
 
 The following explains each function and its use.
 
-## Public Functions
-
+# DataBinner
+## Constructors, Destructors
 ```cpp
 DataBinner();
-DataBinner(const DataBinner&);
+DataBinner(const DataBinner& rhs);
 ~DataBinner();
 ```
+## Public Functions
 ```cpp
 void AddPoint(string name, int maxfolder, double value, [double valuey], 
               double weight);         
@@ -16,12 +17,10 @@ void AddPoint(string name, int maxfolder, double value, [double valuey],
 This function adds a weight to the histogram called name at the position value to all folders at and below the maxfolder number.  For 2D histograms, there is an added valuey.
 
 If CR is set to true, this function only adds the weight to the folder specified as maxfolder.
-
+***
 ```cpp
-123456789/123456789/2234567890123456789/323456789/423456789/523456789/623456789/72
 void Add_Hist(string shortname, string fullname, int bin, double left, 
               double right, [int biny, double lefty, double righty], int Nfolder);
-              
 ```
 This function takes the information of a histogram and creates a DataPiece hashed at the point shortname.
 
@@ -39,12 +38,49 @@ Sometimes in Diparticle Histograms, one of the particles is singled out.  For th
 The function that creates the shortname is in Histo.cc, s__________________________________________________________________________________________
 
 ## Private Values  
-```cpp unordered_map<string, DataPiece*> datamap```
-
-This is the hashmap that holds all of the DataPieces.  Notice, because it is an unordered map, to keep the order of each of the histograms for printing out, we have to keep a vector<string> called order to keep this information.
-
-```cpp
+```cpp 
+unordered_map<string, DataPiece*> datamap
 vector<string> order
-bool CR = false
+bool CR
 ```
-This is the value that specifies if Control Regions are given.  The default is false.  
+`datamap` is the hashmap that holds all of the `DataPieces`.  Notice, because it is an `unordered_map`, to keep the order of each of the histograms for printing out, we have to keep a `vector<string>` called `order` to keep this information.
+
+CR is the bool value that specifies if Control Regions are given.  The default is false.
+
+# DataPiece
+
+## Constructor and Destructor
+```cpp 
+DataPiece(string _name, int _Nfold, int _fold_width)
+~DataPiece()
+```
+## Public Functions
+All of these functions are virtual so `Piece1D` and `Piece2D` can both do the main functionality of binning values and writing out to the histogram.  The Children classes are omitted because of this redundancy.
+***
+```cpp 
+virtual void write_histogram(vector<string>& folders, TFile* outfile) 
+```
+This Function puts the values in the data vector into a `TH#D` and writes the histogram into the `TFile` `outfile`.  `folders` are provided to facilitate cd-ing into the correct directories in the `TFile`
+
+***
+```cpp 
+ virtual void bin(int folder, double x, [double y], double weight)
+```
+`bin` does the grunt work.  It goes to the bin associated with the value `x` (and `y` if this is a `Piece2D`) and increments this bin by the `weight`.  It only does it to the folder specified by the int `folder`. 
+***
+
+## Protected Values
+```cpp
+const string name
+const int Nfold
+const int fold_width
+vector<double> data;
+```
+These are the basic values for making the histogram.  
+
+- `name` is the name of histogram which is used for giving the TH#D a title
+- `Nfold` is the number of folders in the output file.  __________VARIABLE NOT NEEDED____________
+- `fold_width`, which is short for folder width, is the total number of bins in the histogram, including underflow and overflow.  This is used to get to the bins associated with different folders easily.  
+- `data` is the actual data with all of the bins for all of the histograms in one vector.  The convention is the obvious one: 
+
+> bin `i` in folder `j` ==> index `i + fold_width * j`

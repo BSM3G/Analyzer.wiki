@@ -12,39 +12,44 @@ OR FOR 2D Histograms
 Each Histogram must be associate with a FillGroup.  The FillGroup is the header for each section of histograms that starts with the Keyword "Fill".  To facilitate restricting or allowing similar histograms to be written out, the FillGroups have a boolean value that can be flipped to cause the group of histograms to be written out or not.  If one wants a specific histogram to not appear, it can be commented out like the other files (comments follow C and Python style comments of `//` and `#`).  Commenting certain histograms will not speed up the code since the Analyzer will still try to fill all of the Histograms in the FillGroup.  Setting a FillGroup to false on the other hand can cause marginal changes in speed.
 
 ## Public Functions
+### Setters and Getters
 ```cpp
-  vector<int> get_folders();
-  
-  unordered_map<string,pair<int,int>>* get_cuts();
-  vector<string>* get_order();
-  vector<string>* get_groups();
-  void setupSVFit(string, string, double, double, double);
-  void addVal(double, string, int, string, double);
-  void addVal(double, double, string, int, string, double);
-  void fill_histogram();
-  void setControlRegions();
+vector<int> get_folders()
+     //Returns the folder_num vector
+vector<string>* get_order()
+     //Returns the cuts_order vector
+vector<string>* get_groups() 
+     //Returns the data_order vector
+unordered_map<string,pair<int,int>>* get_cuts() 
+     //Returns the cuts map 
 ```
+```cpp
+void setControlRegions();
+void fill_histogram();
+void addVal(double value, [double valuey], string group, int maxcut, string gustb, double weight);
+```
+
 ## Private Functions
 ```cpp
-  void read_hist(string);
-  void read_cuts(string filename, vector<string>&);
-  void fillFolder(string, int, bool, const vector<string>&);
+void read_hist(string filename);
+void read_cuts(string filename, vector<string>& folderCuts);
+void fillFolder(string sofar, int index, bool isFirst, const vector<string>& variables);
   
-  string extractHistname(string, string);
+string extractHistname(string group, string histo);
 ```
 ## Private Values
 ```cpp
-  TFile * outfile;
-  string outname;
-  int NFolders;
-  int Npdf;
-  bool isData
-  CR=false;
-  unordered_map<string, pair<int,int>> cuts;
-  vector<string> cut_order;
-  vector<string> folders;
-  vector<int> folder_num;
-  unordered_map<string, DataBinner*> data;
-  vector<string> data_order;
+TFile * outfile;
+string outname;
+int NFolders;
+int Npdf;
+bool isData
+CR;
+unordered_map<string, pair<int,int>> cuts;
+vector<string> cut_order;
+vector<string> folders;
+vector<int> folder_num;
+unordered_map<string, DataBinner*> data;
+vector<string> data_order;
 ```
   

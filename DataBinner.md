@@ -10,7 +10,7 @@ DataBinner(const DataBinner&);
 ~DataBinner();
 ```
 ```cpp
-123456789/123456789/2234567890123456789/323456789/423456789/523456789/6
+123456789/123456789/2234567890123456789/323456789/423456789/523456789/623456789/723456789/823456789/9
 void AddPoint(string name, int maxfolder, double value, 
               [double valuey], double weight);
 ```

@@ -10,18 +10,18 @@ DataBinner(const DataBinner&);
 ~DataBinner();
 ```
 ```cpp
-123456789/123456789/2234567890123456789/323456789/423456789/523456789/623456789/723456789/823456789/9
-void AddPoint(string name, int maxfolder, double value, 
-              [double valuey], double weight);
+void AddPoint(string name, int maxfolder, double value, [double valuey], 
+              double weight);         
 ```
 This function adds a weight to the histogram called name at the position value to all folders at and below the maxfolder number.  For 2D histograms, there is an added valuey.
 
 If CR is set to true, this function only adds the weight to the folder specified as maxfolder.
 
 ```cpp
+123456789/123456789/2234567890123456789/323456789/423456789/523456789/623456789/72
 void Add_Hist(string shortname, string fullname, int bin, double left, 
-              double right, [int biny, double lefty, double righty], 
-              int Nfolder);
+              double right, [int biny, double lefty, double righty], int Nfolder);
+              
 ```
 This function takes the information of a histogram and creates a DataPiece hashed at the point shortname.
 

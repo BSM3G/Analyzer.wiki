@@ -11,27 +11,17 @@ Fill group is the familiar fill group that is used in `PartDet/Hist_entries.in` 
 ## Variable
 So far, the variables that can be used for Control Regions are
 
-Single Particle
-- Eta
-- Pt
-- Energy
-- PassBoth (explain below)
-
-Two Particles
-- DeltaR
-- DeltaPtDivSumPt
-- DeltaPt
-- Zeta
-- CosDphi
-- Mass
-- DeltaEta
-- DeltaPhi
-- OSEta
-
-Other
-- Met
-- Ht
-- Mht
+|Single Particle | Two Particle | Other |
+|---------------|--------------|------|
+| Eta | DeltaR | Met |
+| Pt | DeltaPtDivSumPt | Ht |
+| Energy | DeltaPt | Mht |
+| [PassBoth](#passboth) | Zeta | |
+| | CosDphi | |
+| | Mass | |
+| | DeltaEta| |
+| | DeltaPhi | |
+| | OSEta | |
 
 For the "other" cuts, the fill group given doesn't matter.  It is suggested to use the "Run" fill group so the code doesn't run over particles that aren't needed when analyzing. 
 
@@ -42,4 +32,8 @@ The Fill group for PassBoth is a bit different.  If one wants Muons for this cut
 
 ## Value
 This is the value that divides the control region.  Currently, there isn't a way to make a more dynamic cut region.  For instance, if you wanted to only accept Muons that come from a Z decay, you could not make a region around the Z mass ie [80, 100].  Instead you would have to make a new control region test defined by the values.  The problem is you have to make sure to recompile if you change the values since they could not be changed in the Control Region file.
- 
+
+## Signal Region
+If you are running over data, know which part of the phase space is the signal region is important to keep a study blinded if it needs to be.  For this reason, there is a way to notate which portion is the signal region as well as allow the region to be blinded or not.
+
+To specify the signal region, it done using a string of `>` and `<` characters.  Going in order of the 

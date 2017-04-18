@@ -17,6 +17,7 @@ In the source files, there are two lines to initialize each value: SetBranchStat
 When the file is openned, all of the values have their status set to 0 or false. When initializing the values to be used, then it must be set back to 1 or true again. The point of this is to speed up the overhead for setting up an event. Each call of GetEntry looks through all of the possible branches of the main tree to see if it needs to set any of the values to the respective addresses. By setting everything not used to false status, the GetEntry doesn't look at those branches, saving the check for every single event, speeding up each event process
 
 The info for each particle is stored in a PartDet file:
+
 | Particle | Info File                |
 |----------|--------------------------|
 |Generated | PartDet/Gen_info.in      |

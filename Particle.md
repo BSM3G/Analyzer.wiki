@@ -1,5 +1,4 @@
-particle
-
+Particle divides the particles up into a tree of heirarchy as such:
 ```
              Generated
           /
@@ -11,15 +10,32 @@ Particle ---Jet
                   \_
                      Taus
 ```
+This means that qualities that are shared across multiple types of particles can initalized for each with only one writing of the code. So if more properties are added for analysis to leptons, adding this becomes simple.
 
-PartStats
+In the source files, there are two lines to initialize each value: SetBranchStatus, SetBranchAddress
+
+When the file is openned, all of the values have their status set to 0 or false. When initializing the values to be used, then it must be set back to 1 or true again. The point of this is to speed up the overhead for setting up an event. Each call of GetEntry looks through all of the possible branches of the main tree to see if it needs to set any of the values to the respective addresses. By setting everything not used to false status, the GetEntry doesn't look at those branches, saving the check for every single event, speeding up each event process
+
+The info for each particle is stored in a PartDet file:
+| Particle | Info File                |
+|----------|--------------------------|
+|Generated | PartDet/Gen_info.in      |
+|Jets	   | PartDet/Jet_info.in      |
+|Electrons | PartDet/Electron_info.in |
+|Muons     | PartDet/Muon_info.in     |
+|Taus      | PartDet/Tau_info.in      |
+
+ 
+PartStats is the Object that is used extensively by the Particle object.  It holds all of the cuts in the PartDet files.  To make it easy to access all of the information, the PartStats is made up of 4 main maps
 ```cpp
 unordered_map<string,double> dmap;
 unordered_map<string,string> smap;
 unordered_map<string,pair<double,double> > pmap;
 unordered_map<string,bool> bmap;
 ```
+The pmap is used for specifying a certain range for a cut while the dmap only gives a single value.  The smap and bmap likewise give string and boolean information if needed for a cut.  Since maps are used, all cuts are put into the PartStats object, even if they aren't used, making adding new cuts very flexible.
 
+#### PType
 ```cpp
 enum class PType {
   Electron, 

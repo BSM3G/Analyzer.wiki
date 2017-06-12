@@ -9,6 +9,20 @@
 
 ### A: SegFault
 
+There is also a easy way to find the exact line number where the code is crashing:
+
+`make clean; DEBUG=1 make -j8`
+
+(in csh you might want to "setenv DEBUG 1")
+
+then run your analysis thou gdb:
+
+`gdb --args ./Analyzer infile.root outfile.root`
+
+when it stops type "run". When it breaks:
+
+`where`
+
 If you get a setfault, it can mean one of two things.  If the error looks like:
 
 ```
@@ -73,13 +87,6 @@ The error is being thrown by ROOT because some of the Branches haven't been set 
 ```
 cat NOTES
 ```
-There is also a easy way to find the exact line number where the code is crashing:
-`make clean; DEBUG=1 make -j8`
-(in csh you might want to "setenv DEBUG 1")
-then run your analysis thou gdb:
-`gdb --args ./Analyzer infile.root outfile.root`
-when it stops type "run". When it breaks:
-`where`
 
 ### Met Cut
 

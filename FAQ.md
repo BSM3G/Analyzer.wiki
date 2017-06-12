@@ -23,6 +23,10 @@ when it stops type "run". When it breaks:
 
 `where`
 
+This will tell you the line number in the code where the error is.
+
+---------------------
+
 If you get a setfault, it can mean one of two things.  If the error looks like:
 
 ```

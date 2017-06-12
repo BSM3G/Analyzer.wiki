@@ -73,9 +73,17 @@ The error is being thrown by ROOT because some of the Branches haven't been set 
 ```
 cat NOTES
 ```
+There is also a easy way to find the exact line number where the code is crashing:
+`make clean; DEBUG=1 make -j8`
+(in csh you might want to "setenv DEBUG 1")
+then run your analysis thou gdb:
+`gdb --args ./Analyzer infile.root outfile.root`
+when it stops type "run". When it breaks:
+`where`
+
 ### Met Cut
 
-The MET has been changed how it's implimented in the old code.  To make sure your MET is working properly, make sure you MET cut information is in the file ```PartDet/Run_info.in```.  The python script ```moveMET.py``` should do this for you if you have any doubts.  
+The MET has been changed how it's implemented in the old code.  To make sure your MET is working properly, make sure you MET cut information is in the file ```PartDet/Run_info.in```.  The python script ```moveMET.py``` should do this for you if you have any doubts.  
 
 You must also tell the program to cut on the MET if required.  This is implimented in much the same was the multiplicity cuts in the file ```PartDet/Cuts.in```.  Simply put 
 ```
